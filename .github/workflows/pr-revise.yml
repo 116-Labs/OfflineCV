@@ -329,7 +329,7 @@ jobs:
           echo "BLOCKED_DESC=${BLOCKED_DESC:-.github/, package.json, package-lock.json and .npmrc}" >> "$GITHUB_ENV"
 
       - name: Revise
-        uses: anthropics/claude-code-action@925afb53776cf1a2b738c6bdbed37b4d4000ef13 # v1.0.262
+        uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_PAT_FOR_GOOSE }}
           github_token: ${{ github.token }}
@@ -367,7 +367,7 @@ jobs:
       # Minted only now, after the agent has exited: no push token existed while it ran.
       - name: Mint the gaal-agent app token
         id: app
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ env.APP_CLIENT_ID }}
           private-key: ${{ secrets.GAAL_APP_PRIVATE_KEY }}
